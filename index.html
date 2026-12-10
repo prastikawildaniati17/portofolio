@@ -101,14 +101,17 @@ section{position:relative}
 .about-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:0 30px 60px -40px rgba(22,35,59,.3)}
 .reveal-text{font-family:var(--display);font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.35;letter-spacing:-.01em;font-weight:500}
 .reveal-text .w{opacity:.16;transition:opacity .2s}
+.about-body{margin-top:1rem;color:var(--ink-2);line-height:1.65;max-width:60ch}
+.reveal-text+.about-body{margin-top:1.25rem}
+.kw{color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,var(--sun) 62%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .about-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
 .about-facts strong{display:block;font-family:var(--display);font-size:1.7rem;font-weight:600;letter-spacing:-.02em}
 .about-facts span{font-size:.9rem;color:var(--ink-2);line-height:1.35;display:block}
 .about-side .lede{margin-top:1.25rem}
-.awards{list-style:none;margin-top:28px;display:grid;gap:14px}
-.awards li{display:flex;gap:12px;font-size:.96rem;color:var(--ink-2);line-height:1.4}
-.awards i{font-size:1.4rem;color:var(--teal);flex:none;margin-top:1px}
-.awards b{color:var(--ink);display:block}
+.side-label{font-family:var(--body);font-size:.85rem;font-weight:600;letter-spacing:.02em;color:var(--ink-2);margin-top:32px;line-height:1.4}
+.chips{margin-top:10px}
+.awards{list-style:none;margin-top:10px;display:grid;gap:8px}
+.awards li{font-size:.9rem;color:var(--ink-2);line-height:1.45}
 
 /* services accordion */
 .svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:40px;flex-wrap:wrap-reverse}
@@ -129,8 +132,8 @@ section{position:relative}
 .svc-panel>div{overflow:hidden}
 .svc-inner{display:grid;grid-template-columns:48px 1fr 1fr;gap:20px;padding:4px 16px 28px}
 .svc-inner p{color:var(--ink-2);max-width:52ch}
-.svc-inner ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.svc-inner ul li{border:0;font-size:.85rem;padding:.3rem .7rem;border-radius:999px;background:var(--mist);color:var(--teal-deep);font-weight:500}
+.svc-inner ul,.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.svc-inner ul li,.chips li{border:0;font-size:.85rem;padding:.3rem .7rem;border-radius:999px;background:var(--mist);color:var(--teal-deep);font-weight:500}
 
 /* selected work (pinned) */
 #work{background:linear-gradient(180deg,var(--paper),#F4F8FA)}
@@ -400,15 +403,20 @@ section{position:relative}
   <section id="about" class="pad">
     <div class="wrap about-grid">
       <div class="about-side">
-        <h2 class="giant split">Intro</h2>
+        <h2 class="giant split">About</h2>
         <p class="lede">Final-year Educational Technology student at Universitas Negeri Jakarta, based in Banten, Indonesia.</p>
+        <h3 class="side-label">Tools</h3>
+        <ul class="chips"><li>Articulate Storyline 3</li><li>Articulate Rise</li><li>Canva</li><li>CapCut</li><li>Figma</li></ul>
+        <h3 class="side-label">Earlier recognition</h3>
         <ul class="awards">
-          <li><i class="ph ph-trophy"></i><div><b>Astra Honda Motor Best Student</b>National Silver, Economic &amp; MSME Empowerment, 2021. 1st place in Banten Province, 2021.</div></li>
-          <li><i class="ph ph-medal"></i><div><b>STKIP Setia Budhi Quiz Competition</b>3rd place, Lebak Regency, 2022.</div></li>
+          <li>Astra Honda Motor Best Student: National Silver, Economic &amp; MSME Empowerment, and 1st place Banten Province, 2021</li>
+          <li>STKIP Setia Budhi Quiz Competition: 3rd place, Lebak Regency, 2022</li>
         </ul>
       </div>
       <div class="about-card">
-        <p class="reveal-text" id="reveal">Hi, I'm Wildaniati. I design learning for adults who study on their own time. At the training agency of Indonesia's Audit Board I scripted and produced learning videos, built Storyline modules for the LMS, and wrote a self-learning curriculum for Knowledge Management. Before that I co-authored two university modules and ran three small businesses, which taught me to plan carefully and finish what I start.</p>
+        <p class="reveal-text" id="reveal">Hi, I'm Wildaniati. I design learning for adults who study on their own time.</p>
+        <p class="about-body">At <b class="kw">BPK RI's training agency</b> (Learning Technology Division, 2026), I produced <b class="kw">learning videos</b> from script to final cut, built <b class="kw">Articulate Storyline</b> e-learning for the LMS, and wrote a <b class="kw">self-learning curriculum</b> for Knowledge Management.</p>
+        <p class="about-body">Before that, I <b class="kw">co-authored two university modules</b> for Universitas Terbuka and ran three small businesses, which taught me to plan carefully and finish what I start.</p>
         <div class="about-facts">
           <div><strong>3.84</strong><span>GPA, Educational Technology</span></div>
           <div><strong>2</strong><span>University modules co-authored</span></div>
@@ -758,8 +766,10 @@ section{position:relative}
       const mx = gsap.quickTo('#mega', 'x', { duration: .8, ease: 'power3' });
       const px = gsap.quickTo('#heroCut', 'xPercent', { duration: .8, ease: 'power3' });
       const hero = $('.hero');
-      const move = e => { const k = e.clientX / innerWidth - .5; mx(k * -30); px(-50 + k * 4); };
+      // mouse only: a touch swipe to scroll also fires pointermove and left the photo off-center
+      const move = e => { if (e.pointerType !== 'mouse') return; const k = e.clientX / innerWidth - .5; mx(k * -30); px(-50 + k * 4); };
       hero.addEventListener('pointermove', move);
+      hero.addEventListener('pointerleave', () => { mx(0); px(-50); });
 
       // pinned work
       ScrollTrigger.create({ trigger: '#workPin', start: 'top top', end: '+=' + items.length * 65 + '%', pin: true,

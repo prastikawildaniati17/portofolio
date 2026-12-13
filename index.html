@@ -133,6 +133,13 @@ section{position:relative}
 .w-item dt{color:var(--ink-3)}
 .w-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;font-weight:600;color:var(--teal-deep);text-decoration:none;border-bottom:2px solid var(--sun);align-self:flex-start}
 .w-link:hover{color:var(--ink)}
+.w-tag{align-self:flex-start;font-size:.8rem;font-weight:600;padding:.25rem .65rem;border-radius:999px;background:var(--mist);color:var(--teal-deep);margin-bottom:.7rem}
+.thumb{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;margin-bottom:20px;border:6px solid var(--ink);background:var(--ink)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.thumb .dur{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;color:#fff;background:rgba(22,35,59,.88);border-radius:999px;padding:.3rem .7rem .3rem .55rem;font-variant-numeric:tabular-nums;transition:background .2s}
+/* only cards that open something react to hover */
+.w-item:has(.thumb):hover .thumb img{transform:scale(1.04)}
+.w-item:has(.thumb):hover .thumb .dur{background:var(--teal-deep)}
 .mini{aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;margin-bottom:20px;border:6px solid var(--ink);container-type:inline-size;background:#fff}
 .scr{position:absolute;inset:0;padding:5%}
 
@@ -403,7 +410,7 @@ section{position:relative}
         <div class="about-facts">
           <div><strong>3.84</strong><span>GPA, Educational Technology</span></div>
           <div><strong>2</strong><span>University modules co-authored</span></div>
-          <div><strong>6</strong><span>Learning projects since 2025</span></div>
+          <div><strong>7</strong><span>Learning projects since 2025</span></div>
         </div>
       </div>
     </div>
@@ -431,8 +438,18 @@ section{position:relative}
       <h2 class="giant split" style="font-size:clamp(2.6rem,5.5vw,4.6rem)">Selected work</h2>
       <div class="work-list">
         <article class="w-item">
+          <a class="thumb" href="https://drive.google.com/file/d/1k9HmjG6GFuRAntFxgKZoi136Y-lSZltV/view" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/ekosistem-yang-harmonis.jpg" alt="" width="960" height="600" loading="lazy"><span class="dur"><i class="ph-fill ph-play"></i>5:39</span></a>
+          <p class="w-tag">Learning video</p>
+          <h3>Ekosistem yang Harmonis (Harmonious Ecosystems)</h3>
+          <p class="w-meta">Grade 5 science, SDN 2 Muara Ciujung Timur, <span class="todo">[year]</span></p>
+          <p>A video lesson on food webs and ecosystem balance. It opens with learning objectives, explains with everyday examples, then checks understanding with a case study and a Google Forms quiz.</p>
+          <dl><dt>Role</dt><dd><span class="todo">[role]</span></dd><dt>Format</dt><dd>Video, 5:39, in Indonesian</dd></dl>
+          <a class="w-link" href="https://drive.google.com/file/d/1k9HmjG6GFuRAntFxgKZoi136Y-lSZltV/view" target="_blank" rel="noopener">Watch on Google Drive <i class="ph ph-arrow-up-right"></i></a>
+        </article>
+        <article class="w-item">
           <div class="mini" aria-hidden="true"><div class="scr s-lms"><div class="side"><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="main"><div class="ttl">Which of these is tacit knowledge?</div><div class="opt">The audit procedure manual</div><div class="opt ok">Knowing which questions make an auditee open up</div><div class="opt">Last year's audit report</div><div class="pb"><span></span></div></div></div>
         </div>
+          <p class="w-tag">E-learning</p>
           <h3>Interactive e-learning for Knowledge Management</h3>
           <p class="w-meta">BPK RI Training Agency, 2026</p>
           <p>Self-paced modules in Articulate Storyline 3, published on the agency's LMS, with practice activities and knowledge checks.</p>
@@ -442,15 +459,17 @@ section{position:relative}
         <article class="w-item">
           <div class="mini" aria-hidden="true"><div class="scr s-video"><div class="player"><i class="ph-fill ph-play-circle"></i><div class="tl"></div></div><div class="strip"><span></span><span></span><span></span><span></span><span></span></div></div>
         </div>
+          <p class="w-tag">Learning video</p>
           <h3>Learning video series</h3>
           <p class="w-meta">BPK RI Training Agency, 2026</p>
           <p>Scripts, storyboards, and production for instructional videos that participants can understand and apply on the job.</p>
           <dl><dt>Role</dt><dd>Script, storyboard, production</dd><dt>Scope</dt><dd><span class="todo">[X] videos</span></dd></dl>
-          <a class="w-link" href="https://drive.google.com/file/d/1k9HmjG6GFuRAntFxgKZoi136Y-lSZltV/view" target="_blank" rel="noopener">Watch a sample <i class="ph ph-arrow-up-right"></i></a>
+          <!-- sample link: <a class="w-link" href="URL">Watch a sample <i class="ph ph-arrow-up-right"></i></a> -->
         </article>
         <article class="w-item">
           <div class="mini" aria-hidden="true"><div class="scr s-curr"><b>Objective</b><b>Activity</b><b>Assessment</b><span></span><span class="hl"></span><span></span><span class="hl"></span><span></span><span></span><span></span><span></span><span class="hl"></span><span></span><span class="hl"></span><span></span></div>
         </div>
+          <p class="w-tag">Curriculum</p>
           <h3>Self-learning curriculum for Knowledge Management</h3>
           <p class="w-meta">BPK RI Training Agency, 2026</p>
           <p>Learning objectives mapped to content, activities, and assessments for a self-paced program, plus the materials to go with it.</p>
@@ -459,6 +478,7 @@ section{position:relative}
         <article class="w-item">
           <div class="mini" aria-hidden="true"><div class="scr s-book"><div class="spread"><div class="pg"><b>Flipped Classroom</b><i></i><i></i><i></i><div class="fig"></div><i></i></div><div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
         </div>
+          <p class="w-tag">Module writing</p>
           <h3>Collaborative Learning and Flipped Classroom modules</h3>
           <p class="w-meta">Universitas Terbuka, 2025</p>
           <p>Two modules for Educational Technology undergraduates, co-authored with faculty, covering theory, strategy, and practice.</p>
@@ -467,6 +487,7 @@ section{position:relative}
         <article class="w-item">
           <div class="mini" aria-hidden="true"><div class="scr s-layout"><div class="sp"><span></span><span></span><span></span></div><div class="sp"><span></span><span></span><span></span></div><div class="sp"><span></span><span></span><span></span></div></div>
         </div>
+          <p class="w-tag">Layout design</p>
           <h3>Transformative learning module layouts</h3>
           <p class="w-meta">Kemdiktisaintek, 2026 to now</p>
           <p>Layouts and presentation materials for national transformative learning modules, made with lecturers from several universities.</p>
@@ -475,6 +496,7 @@ section{position:relative}
         <article class="w-item">
           <div class="mini" aria-hidden="true"><div class="scr s-slide"><b>Flipped classroom in four steps</b><div class="steps"><span>Watch at home</span><span>Note questions</span><span>Practice in class</span><span>Reflect</span></div><div class="aud"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           </div>
+          <p class="w-tag">Workshop</p>
           <h3>Flipped classroom workshop for teachers</h3>
           <p class="w-meta">Avicenna, 2025</p>
           <p>A training session for elementary to senior high school teachers on putting the flipped classroom model into practice.</p>

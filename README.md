@@ -12,5 +12,4 @@ Untuk mengubah teks: edit `index.html`, cari teks dengan Ctrl+F, simpan, lalu co
 
 Yang masih harus diisi:
 - Angka pencapaian ditandai `[X]` (di `index.html` dan `cv.html`), bulan kelulusan `[Month]` di `cv.html`.
-- `[Year]` dan `[Role]` di kartu video "Audience Analysis" (`index.html`).
 - Link contoh karya: cari `sample link:`, isi URL, lalu hapus tanda komentarnya.

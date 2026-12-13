@@ -124,8 +124,17 @@ section{position:relative}
 
 /* selected work */
 #work{background:linear-gradient(180deg,var(--paper),#F4F8FA)}
-.work-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:48px 32px;margin-top:48px}
-.w-item{display:flex;flex-direction:column}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.work-nav{display:flex;align-items:center;gap:10px}
+.work-nav span{color:var(--ink-3);font-size:.95rem;margin-right:6px;font-variant-numeric:tabular-nums}
+.work-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-size:1.25rem;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.work-nav button:hover:not(:disabled){background:var(--ink);color:#fff}
+.work-nav button:disabled{opacity:.3;cursor:default}
+/* ponytail: native scroll-snap row, no carousel lib; buttons only nudge scrollLeft */
+.work-list{display:flex;gap:28px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  --gut:max(24px,(100% - 1200px)/2);padding:4px var(--gut) 20px;scroll-padding-inline:var(--gut);scrollbar-width:thin;scrollbar-color:var(--teal-soft) transparent}
+.work-list:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.w-item{display:flex;flex-direction:column;flex:none;width:clamp(272px,30vw,340px);scroll-snap-align:start}
 .w-item h3{font-size:1.4rem;line-height:1.12;letter-spacing:-.02em}
 .w-meta{color:var(--teal-deep);font-weight:500;margin-top:.5rem}
 .w-item p{color:var(--ink-2);margin-top:.8rem}
@@ -410,7 +419,7 @@ section{position:relative}
         <div class="about-facts">
           <div><strong>3.84</strong><span>GPA, Educational Technology</span></div>
           <div><strong>2</strong><span>University modules co-authored</span></div>
-          <div><strong>7</strong><span>Learning projects since 2025</span></div>
+          <div><strong>8</strong><span>Learning projects since 2025</span></div>
         </div>
       </div>
     </div>
@@ -435,14 +444,27 @@ section{position:relative}
 
   <section id="work" class="pad">
     <div class="wrap">
-      <h2 class="giant split" style="font-size:clamp(2.6rem,5.5vw,4.6rem)">Selected work</h2>
-      <div class="work-list">
+      <div class="work-head">
+        <h2 class="giant split" style="font-size:clamp(2.6rem,5.5vw,4.6rem)">Selected work</h2>
+        <div class="work-nav"><span id="workCount"></span><button type="button" id="workPrev" aria-label="Previous projects" aria-controls="workList"><i class="ph ph-arrow-left"></i></button><button type="button" id="workNext" aria-label="More projects" aria-controls="workList"><i class="ph ph-arrow-right"></i></button></div>
+      </div>
+    </div>
+      <div class="work-list" id="workList" tabindex="0" role="region" aria-label="Selected work, scroll sideways for more">
+        <article class="w-item">
+          <a class="thumb" href="https://drive.google.com/file/d/14xzoaUsPjrspJwrOQOwfNboAAEtq9U3s/view" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/analisis-audiens.jpg" alt="" width="960" height="600" loading="lazy"><span class="dur"><i class="ph-fill ph-play"></i>6:59</span></a>
+          <p class="w-tag">Learning video</p>
+          <h3>Audience Analysis in Presentation Planning</h3>
+          <p class="w-meta">Course project, Universitas Negeri Jakarta, <span class="todo">[Year]</span></p>
+          <p>A narrated lesson for future teachers on reading an audience before a talk: group size, age, education, social background, and beliefs. It closes with a case study on adapting one topic for three audiences.</p>
+          <dl><dt>Role</dt><dd><span class="todo">[Role]</span></dd><dt>Format</dt><dd>Video, 6:59, in Indonesian</dd></dl>
+          <a class="w-link" href="https://drive.google.com/file/d/14xzoaUsPjrspJwrOQOwfNboAAEtq9U3s/view" target="_blank" rel="noopener">Watch on Google Drive <i class="ph ph-arrow-up-right"></i></a>
+        </article>
         <article class="w-item">
           <a class="thumb" href="https://drive.google.com/file/d/1k9HmjG6GFuRAntFxgKZoi136Y-lSZltV/view" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/ekosistem-yang-harmonis.jpg" alt="" width="960" height="600" loading="lazy"><span class="dur"><i class="ph-fill ph-play"></i>5:39</span></a>
           <p class="w-tag">Learning video</p>
           <h3>Ekosistem yang Harmonis (Harmonious Ecosystems)</h3>
           <p class="w-meta">Course project, Universitas Negeri Jakarta, 2026</p>
-          <p>A narrated video lesson on food webs and ecosystem balance for Grade 5 students at SDN 2 Muara Ciujung Timur. It opens with learning objectives, explains with everyday examples, then checks understanding with a case study and a Google Forms quiz.</p>
+          <p>A narrated lesson on food webs and ecosystem balance for Grade 5 students, with learning objectives, everyday examples, a case study, and a Google Forms quiz.</p>
           <dl><dt>Role</dt><dd>Sole creator: script, storyboard, illustration, voice-over, editing</dd><dt>Format</dt><dd>Video, 5:39, in Indonesian</dd></dl>
           <a class="w-link" href="https://drive.google.com/file/d/1k9HmjG6GFuRAntFxgKZoi136Y-lSZltV/view" target="_blank" rel="noopener">Watch on Google Drive <i class="ph ph-arrow-up-right"></i></a>
         </article>
@@ -503,7 +525,6 @@ section{position:relative}
           <dl><dt>Role</dt><dd>Facilitator</dd><dt>Participants</dt><dd><span class="todo">[X] teachers</span></dd></dl>
         </article>
       </div>
-    </div>
   </section>
 
   <section id="lesson" class="pad">
@@ -614,6 +635,18 @@ section{position:relative}
     tItems.forEach(li => li.classList.toggle('reached', li.offsetTop + 8 <= h));
   }
   addEventListener('scroll', tlProgress, { passive: true }); tlProgress();
+
+  // work gallery: arrows scroll by most of a screen, disabled at the ends
+  const wl = $('#workList'), wPrev = $('#workPrev'), wNext = $('#workNext'), wCards = wl.querySelectorAll('.w-item');
+  $('#workCount').textContent = wCards.length + ' projects';
+  const wState = () => {
+    wPrev.disabled = wl.scrollLeft < 4;
+    wNext.disabled = wl.scrollLeft + wl.clientWidth > wl.scrollWidth - 4;
+  };
+  const wGo = d => wl.scrollBy({ left: d * Math.max(wCards[0].offsetWidth, wl.clientWidth * .8), behavior: reduce ? 'auto' : 'smooth' });
+  wPrev.addEventListener('click', () => wGo(-1));
+  wNext.addEventListener('click', () => wGo(1));
+  wl.addEventListener('scroll', wState, { passive: true }); addEventListener('resize', wState); wState();
 
   // work drawings play once each time they come into view, and again on hover (no loop)
   if (!reduce && 'IntersectionObserver' in window) {

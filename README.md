@@ -11,6 +11,5 @@ Web portofolio satu halaman: https://prastikawildaniati17.github.io/portofolio/
 Untuk mengubah teks: edit `index.html`, cari teks dengan Ctrl+F, simpan, lalu commit.
 
 Yang masih harus diisi:
-- Tahun dan peran di kartu video ditandai `[year]` / `[role]`.
 - Angka pencapaian ditandai `[X]` (di `index.html` dan `cv.html`), bulan kelulusan `[Month]` di `cv.html`.
 - Link contoh karya: cari `sample link:`, isi URL, lalu hapus tanda komentarnya.
